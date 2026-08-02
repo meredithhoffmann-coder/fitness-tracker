@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#1c3a2e">
+<title>Today &middot; Blocks</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,ital,wght@9..144,0,400;9..144,0,500;9..144,0,600;9..144,1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --green:#1c3a2e; --green-2:#254a3a; --green-line:#3a5c4c;
+    --cream:#f4f0e6; --terra:#c8623f; --terra-soft:#d98a68;
+    --sage:#9db29f; --ink:#26332c;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    font-family:'Jost',system-ui,-apple-system,sans-serif;
+    background:var(--green);color:var(--cream);line-height:1.5;min-height:100vh;
+    padding:calc(env(safe-area-inset-top) + 22px) 20px calc(env(safe-area-inset-bottom) + 40px);
+    max-width:540px;margin:0 auto;-webkit-font-smoothing:antialiased;
+  }
+  .eyebrow{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--sage);font-weight:500;
+    margin-bottom:10px;display:flex;justify-content:space-between;align-items:baseline}
+  .eyebrow .date{letter-spacing:.1em}
+  .day-name{font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:clamp(38px,12vw,52px);line-height:.98;letter-spacing:-.01em}
+  .day-type{font-family:'Fraunces',serif;font-style:italic;font-weight:400;font-size:clamp(19px,5.5vw,23px);color:var(--terra-soft);margin-top:4px}
+  .why{margin-top:16px;padding:13px 16px;border-left:2px solid var(--terra);background:rgba(200,98,63,.08);border-radius:0 8px 8px 0;font-size:14.5px;color:#e9e3d5}
+
+  .rail{margin-top:24px}
+  .block{padding:2px 0 20px 26px;border-left:2px solid var(--green-line);position:relative}
+  .block:last-child{border-left-color:transparent;padding-bottom:2px}
+  .dot{position:absolute;left:-8px;top:3px;width:13px;height:13px;border-radius:50%;background:var(--green);border:2px solid var(--sage);transition:.2s}
+  .block.done .dot{background:var(--terra);border-color:var(--terra)}
+  .block.done .dot::after{content:"";position:absolute;left:3px;top:0px;width:3px;height:7px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(42deg)}
+  .anchor{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--sage);font-weight:500}
+  .move{font-size:16.5px;color:var(--cream);margin-top:3px}
+  .move b{font-weight:600;color:#fff}
+  .move .lite{opacity:.65;font-size:15px}
+  .builds{font-size:12.5px;color:var(--terra-soft);margin-top:3px;line-height:1.4}
+  .note{display:block;color:var(--sage);margin-top:4px;font-size:12px;line-height:1.45}
+  .block.done .move{color:var(--sage)}
+  .block.done .move b{color:var(--sage);font-weight:500}
+  .tap{cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none}
+  .tap:active .dot{transform:scale(.82)}
+
+  .solo{margin-top:22px;padding:20px;border-radius:12px;background:var(--green-2);border:1px solid var(--green-line)}
+  .solo .anchor{margin-bottom:7px}
+  .solo .move{font-size:16px;line-height:1.55}
+  .solo .builds{margin-top:8px}
+
+  .mantra{margin-top:26px;text-align:center;font-family:'Fraunces',serif;font-style:italic;font-size:18px;line-height:1.45;color:#e9e3d5;padding:0 6px}
+  .mantra .em{color:var(--terra-soft);font-style:normal;font-weight:500}
+  .rules{margin-top:20px;font-size:12px;color:var(--sage);line-height:1.7;text-align:center}
+
+  .switch{display:flex;gap:6px;margin-top:26px;justify-content:center;flex-wrap:wrap}
+  .switch button{font-family:'Jost',sans-serif;font-size:12px;font-weight:500;letter-spacing:.04em;
+    width:38px;height:38px;border-radius:50%;border:1px solid var(--green-line);background:transparent;color:var(--sage);cursor:pointer;transition:.15s}
+  .switch button.active{background:var(--terra);border-color:var(--terra);color:#fff}
+  .switch button:hover{border-color:var(--sage)}
+  .backtoday{display:block;margin:14px auto 0;background:none;border:none;color:var(--sage);
+    font-family:'Jost',sans-serif;font-size:12px;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;opacity:0;transition:.2s;pointer-events:none}
+  .backtoday.show{opacity:.75;pointer-events:auto}
+  .backtoday:hover{opacity:1;color:var(--terra-soft)}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+  <div class="eyebrow"><span>Build the shape &middot; trust the deficit</span><span class="date" id="date"></span></div>
+  <div class="day-name" id="dayName">&mdash;</div>
+  <div class="day-type" id="dayType"></div>
+  <div class="why" id="why"></div>
+  <div id="content"></div>
+
+  <div class="mantra">Build the shape, <span class="em">trust the deficit</span>,<br>watch the week &mdash; not the day.</div>
+  <div class="rules">Stop 1&ndash;2 reps shy of failure &middot; leave the Zuma loaded for the first move<br>log every set &middot; progress reps first, then weight &middot; protein 100&ndash;120g</div>
+
+  <div class="switch" id="switch"></div>
+  <button class="backtoday" id="backtoday">Back to today</button>
+
+<script>
+var PLAN={
+ 1:{name:"Monday",type:"Lower A \u00b7 glute bias",
+    why:"The area you care about most. Glutes and thighs are where you <b>aim the muscle</b> \u2014 the deficit reveals it later.",
+    blocks:[
+      {a:"After the dog walk",m:"Zuma <b>leg press</b> \u00b7 2 \u00d7 10\u201312 <span class='lite'>(feet high &amp; wide)</span>",b:"Overall lower-body strength, biased to glutes &amp; hamstrings."},
+      {a:"Before lunch",m:"<b>Hip thrusts</b> \u00b7 2 \u00d7 12\u201315",b:"The top glute-shaper \u2014 the round, lifted look."},
+      {a:"Mid-afternoon",m:"<b>Bulgarian split squat</b> \u00b7 2 \u00d7 8\u201310 / leg",b:"Evens out left/right; builds the side-glute that shapes hips."},
+      {a:"Before dinner",m:"<b>Leg curl</b> 2 \u00d7 12 + <b>glute kickback</b> 1 \u00d7 15 / side",b:"Back-of-thigh curve; kickback details the upper/outer glute."}
+    ]},
+ 2:{name:"Tuesday",type:"Run + Upper",
+    why:"Easy engine plus upper balance. Kept light so the lower days <b>land hard</b>.",
+    blocks:[
+      {a:"Morning \u00b7 heat",m:"Easy <b>run</b> 25\u201335 min \u2192 dog walk as cool-down",b:"Cardio base &amp; calorie burn that supports the deficit."},
+      {a:"Mid-afternoon",m:"<b>Lat pulldown</b> 2 \u00d7 10 + <b>chest press</b> 2 \u00d7 10",b:"Back V-taper (waist looks smaller) + chest/shoulder tone."},
+      {a:"Before dinner",m:"<b>Row</b> 2 \u00d7 12 + <b>shoulder press</b> 1 \u00d7 12",b:"Posture (shoulders back) + capped delts for a leaner line."}
+    ]},
+ 3:{name:"Wednesday",type:"Lower B \u00b7 quad bias",
+    why:"Quads and adductors. <b>Depth beats weight</b> \u2014 sink into every rep.",
+    blocks:[
+      {a:"After the dog walk",m:"<b>Leg extension</b> \u00b7 2 \u00d7 12\u201315",b:"Front-thigh sweep \u2014 the teardrop above the knee."},
+      {a:"Before lunch",m:"<b>Goblet or Zuma squat</b> \u00b7 2 \u00d7 8\u201310 <span class='lite'>(sink deep)</span>",b:"Quads, glutes &amp; inner thigh \u2014 depth recruits the adductors."},
+      {a:"Mid-afternoon",m:"<b>Reverse lunges</b> \u00b7 2 \u00d7 10 / leg",b:"Single-leg quads &amp; glutes, easy on the knee."},
+      {a:"Before dinner",m:"<b>Calf raises</b> 2 \u00d7 15 + <b>side-lying abduction</b> 1 \u00d7 20 / side",b:"Lower-leg shape; abduction fills the upper-outer hip."}
+    ]},
+ 4:{name:"Thursday",type:"Pool",solo:true,
+    why:"Active recovery disguised as work. Water resists <b>both ways</b> \u2014 adductors, zero joint stress.",
+    blocks:[
+      {a:"Any time it's cool",m:"30\u201340 min: intervals, treading, resisted walking laps, standing scissor sweeps. Evening dog walk if the heat lets up.",b:"Eases soreness, moves blood, hits adductors with no joint load."}
+    ]},
+ 5:{name:"Friday",type:"Lower C \u00b7 hamstrings + posterior",
+    why:"The back of the leg \u2014 the day that <b>finishes the shape</b>.",
+    blocks:[
+      {a:"After the dog walk",m:"<b>RDLs</b> \u00b7 2 \u00d7 10",b:"Hamstring\u2013glute tie-in \u2014 the lifted underside curve."},
+      {a:"Before lunch",m:"<b>Reverse lunges</b> \u00b7 2 \u00d7 10 / leg",b:"Single-leg glutes &amp; quads, plus balance. (No box needed.)"},
+      {a:"Mid-afternoon",m:"<b>Leg press</b>, narrow &amp; low feet \u00b7 2 \u00d7 12",b:"Shifts the work to the quads \u2014 front-thigh strength."},
+      {a:"Before dinner",m:"<b>Frog pumps</b> or banded bridges \u00b7 2 \u00d7 20",b:"High-rep glute squeeze \u2014 the burnout finisher."}
+    ]},
+ 6:{name:"Saturday",type:"Run + Upper",
+    why:"Your harder run while it's cool, plus upper. Then you're <b>done for the day</b>.",
+    blocks:[
+      {a:"Morning \u00b7 heat",m:"<b>Hills / intervals</b> \u00b7 6\u20138 \u00d7 1 min hard / 2 min easy \u2192 walk to cool down",b:"Conditioning &amp; calorie burn; hills add glute &amp; calf."},
+      {a:"Mid-afternoon",m:"<b>Pulldowns</b> 2 \u00d7 10 + <b>push-ups</b> 2 \u00d7 AMRAP + <b>face pulls</b> 1 \u00d7 15",b:"Back width, chest/arm/core tone, rear-delt posture balance.<br><span class='note'>AMRAP = as many good reps as you can (stop 1\u20132 shy of failure). Face pull = pull a rope/band to your face, elbows wide \u2014 fixes rounded shoulders.</span>"}
+    ]},
+ 0:{name:"Sunday",type:"Rest",solo:true,
+    why:"Rest is when the shape <b>actually builds</b> \u2014 muscle repairs on the off day, not the training day.",
+    blocks:[
+      {a:"That's the plan",m:"Walk the dog if you want. Nothing else. This counts.",b:"Recovery is when this week's work becomes next week's shape."}
+    ]}
+};
+var DN=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+var realToday=new Date().getDay();
+var viewDay=realToday;
+
+function keyFor(){return "day-"+new Date().toDateString();}
+function load(){try{return JSON.parse(localStorage.getItem(keyFor())||"{}");}catch(e){return {};}}
+function save(s){try{localStorage.setItem(keyFor(),JSON.stringify(s));}catch(e){}}
+var state=load();
+
+function render(){
+  var p=PLAN[viewDay], isToday=(viewDay===realToday), now=new Date();
+  document.getElementById('date').textContent=now.toLocaleDateString('en-US',{month:'short',day:'numeric'});
+  document.getElementById('dayName').textContent=p.name;
+  document.getElementById('dayType').textContent=p.type;
+  document.getElementById('why').innerHTML=p.why;
+
+  var c=document.getElementById('content'); c.innerHTML='';
+  if(p.solo){
+    p.blocks.forEach(function(b){
+      var el=document.createElement('div'); el.className='solo';
+      el.innerHTML='<div class="anchor">'+b.a+'</div><div class="move">'+b.m+'</div><div class="builds">'+b.b+'</div>';
+      c.appendChild(el);
+    });
+  } else {
+    var rail=document.createElement('div'); rail.className='rail';
+    p.blocks.forEach(function(b,i){
+      var key=isToday?('b'+i):null, done=key&&state[key];
+      var el=document.createElement('div'); el.className='block tap'+(done?' done':'');
+      el.innerHTML='<div class="dot"></div><div class="anchor">'+b.a+'</div><div class="move">'+b.m+'</div><div class="builds">'+b.b+'</div>';
+      if(isToday){ el.addEventListener('click',function(){ state[key]=!state[key]; save(state); render(); }); }
+      rail.appendChild(el);
+    });
+    c.appendChild(rail);
+  }
+
+  var sw=document.getElementById('switch'); sw.innerHTML='';
+  [1,2,3,4,5,6,0].forEach(function(d){
+    var btn=document.createElement('button'); btn.textContent=DN[d];
+    if(d===viewDay) btn.classList.add('active');
+    btn.onclick=function(){ viewDay=d; render(); };
+    sw.appendChild(btn);
+  });
+  document.getElementById('backtoday').classList.toggle('show', viewDay!==realToday);
+}
+document.getElementById('backtoday').onclick=function(){ viewDay=realToday; render(); };
+render();
+</script>
+</body>
+</html>
