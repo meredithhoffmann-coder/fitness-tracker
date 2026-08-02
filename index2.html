@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#1c3a2e">
+<title>The Week &middot; Blocks</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,ital,wght@9..144,0,400;9..144,0,500;9..144,0,600;9..144,1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --green:#1c3a2e; --green-2:#254a3a; --green-line:#3a5c4c;
+    --cream:#f4f0e6; --terra:#c8623f; --terra-soft:#d98a68;
+    --sage:#9db29f; --ink:#26332c;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    font-family:'Jost',system-ui,-apple-system,sans-serif;
+    background:var(--green);color:var(--cream);line-height:1.5;min-height:100vh;
+    padding:calc(env(safe-area-inset-top) + 22px) 20px calc(env(safe-area-inset-bottom) + 44px);
+    max-width:540px;margin:0 auto;-webkit-font-smoothing:antialiased;
+  }
+  .eyebrow{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--sage);font-weight:500;margin-bottom:6px}
+  .masthead{font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:clamp(34px,10vw,46px);line-height:1;letter-spacing:-.01em;margin-bottom:6px}
+  .lede{font-size:14.5px;color:#e9e3d5;max-width:44ch}
+  .lede .em{color:var(--terra-soft);font-weight:500}
+  .systems{display:flex;gap:10px;margin-top:18px}
+  .sys{flex:1;background:var(--green-2);border:1px solid var(--green-line);border-radius:10px;padding:13px 14px}
+  .sys .n{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--terra-soft);font-weight:600}
+  .sys .t{font-family:'Fraunces',serif;font-size:16px;margin:3px 0 4px;font-weight:500}
+  .sys .d{font-size:12.5px;color:var(--sage);line-height:1.45}
+  .day{margin-top:16px;background:var(--green-2);border:1px solid var(--green-line);border-radius:14px;padding:18px 18px 6px}
+  .day.today{border-color:var(--terra);box-shadow:0 0 0 1px var(--terra)}
+  .day-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:2px}
+  .day-name{font-family:'Fraunces',serif;font-weight:500;font-size:24px;line-height:1}
+  .badge{font-size:10px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:#fff;background:var(--terra);padding:3px 8px;border-radius:20px;white-space:nowrap}
+  .day-type{font-family:'Fraunces',serif;font-style:italic;font-size:15px;color:var(--terra-soft);margin-bottom:2px}
+  .day-why{font-size:13px;color:var(--sage);line-height:1.5;padding-bottom:12px;border-bottom:1px solid var(--green-line)}
+  .block{padding:13px 0;border-bottom:1px solid var(--green-line);display:flex;gap:13px;align-items:flex-start}
+  .day .block:last-child{border-bottom:none}
+  .tick{flex:0 0 21px;height:21px;margin-top:1px;border:2px solid var(--sage);border-radius:6px;appearance:none;-webkit-appearance:none;cursor:pointer;position:relative;transition:.15s;background:transparent}
+  .tick:checked{background:var(--terra);border-color:var(--terra)}
+  .tick:checked::after{content:"";position:absolute;left:5px;top:1px;width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(42deg)}
+  .binfo{flex:1}
+  .anchor{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--sage);font-weight:500}
+  .move{font-size:15.5px;color:var(--cream);margin-top:2px}
+  .move b{font-weight:600;color:#fff}
+  .move .lite{opacity:.65;font-size:14px}
+  .builds{font-size:12.5px;color:var(--terra-soft);margin-top:3px;line-height:1.4}
+  .rest-line{font-size:15px;color:#e9e3d5;padding:6px 0 4px}
+  .rest-builds{font-size:12.5px;color:var(--terra-soft);padding-bottom:14px}
+  .mantra{margin-top:20px;text-align:center;font-family:'Fraunces',serif;font-style:italic;font-size:18px;line-height:1.45;color:#e9e3d5;padding:0 6px}
+  .mantra .em{color:var(--terra-soft);font-style:normal;font-weight:500}
+  .rules{margin-top:20px;font-size:12.5px;color:var(--sage);line-height:1.7;text-align:center}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+  <div class="eyebrow">Build the shape &middot; trust the deficit</div>
+  <div class="masthead">The Week</div>
+  <div class="lede">Every block, every day. <span class="em">The deficit removes the fat. The lifting builds the shape.</span> The notes tell you what each move is building.</div>
+
+  <div class="systems">
+    <div class="sys"><div class="n">Removes fat</div><div class="t">The deficit</div><div class="d">MacroFactor + protein. This is what makes fat leave &mdash; not the lifts.</div></div>
+    <div class="sys"><div class="n">Builds shape</div><div class="t">The lifting</div><div class="d">Aims muscle at glutes &amp; thighs, and protects it while you cut.</div></div>
+  </div>
+
+  <div class="day" data-day="1">
+    <div class="day-head"><div class="day-name">Monday</div></div>
+    <div class="day-type">Lower A &middot; glute bias</div>
+    <div class="day-why">The area you care about most. Glutes and thighs are where you aim the muscle.</div>
+    <label class="block"><input type="checkbox" class="tick"><span class="binfo"><span class="anchor">After the dog walk</span><span class="move">Zuma <b>leg press</b> &middot; 2 &times; 10&ndash;12 <span class="lite">(feet high &amp; wide)</span></span><span class="builds">Overall lower-body strength, biased to glutes &amp; hamstrings.</span></span></label>
+    <label class="block"><input type="checkbox" class="tick"><span class="binfo"><span class="anchor">Before lunch</span><span class="move"><b>Hip thrusts</b> &middot; 2 &times; 12&ndash;15</span><span class="builds">The top glute-shaper &mdash; the round, lifted look.</span></span></label>
+    <label class="block"><input type="checkbox" class="tick"><span class="binfo"><span class="anchor">Mid-afternoon</span><span class="move"><b>Bulgarian split squat</b> &middot; 2 &times; 8&ndash;10 / leg</span><span class="builds">Evens out left/right; builds the side-glute that shapes hips.</span></span></label>
+    <label class="block"><input type="checkbox" class="tick"><span class="binfo"><span class="anchor">Before dinner</span><span class="move"><b>Leg curl</b> 2 &times; 12 + <b>glute kickback</b> 1 &times; 15 / side</span><span class="builds">Back-of-thigh curve; kickback details the upper/outer glute.</span></span></label>
+  </div>
+
+  <div class="day" data-day="2">
+    <div class="day-head"><div class="day-name">Tuesday</div></div>
+    <div class="day-type">Run + Upper</div>
+    <div class="day-why">Easy engine plus upper balance. Kept light so the lower days land hard.</div>
+    <label class="block"><input type="checkbox" class="tick"><span class="binfo"><span class="anchor">Morning &middot; heat</span><span class="move">Easy <b>run</b> 25&ndash;35 min &rarr; dog walk as cool-down</span><span class="builds">Cardio base &amp; calorie burn that supports the deficit.</span></span></label>
+    <label class="block"><input type="checkbox" class="tick"><span class="binfo"><span class="anchor">Mid-afternoon</span><span class="move"><b>Lat pulldown</b> 2 &times; 10 + <b>chest press</b> 2 &times; 10</span><span class="builds">Back V-taper (waist looks smaller) + chest/shoulder tone.</span></span></label>
+    <label class="block"><input type="checkbox" class="tick"><span class="binfo"><span class="anchor">Before dinner</span><span class="move"><b>Row</b> 2 &times; 12 + <b>shoulder press</b> 1 &times; 12</span><span class="builds">Posture (shoulders back) + capped delts for a leaner line.</span></span></label>
+  </div>
+
+  <div class="day" data-day="3">
+    <div class="day-head"><div class="day-name">Wednesday</div></div>
+    <div class="day-type">Lower B &middot; quad bias</div>
+    <div class="day-why">Quads and adductors. Depth beats weight &mdash; sink into every rep.</div>
+    <label class="block"><input type="checkbox" class="tick"><span class="binfo"><span class="anchor">After the dog walk</span><span class="move"><b>Leg extension</b> &middot; 2 &times; 12&ndash;15</span><span class="builds">Front-thigh sweep &mdash; the teardrop above the knee.</span></span></label>
+    <label class="block"><input type="checkbox" class="tick"><span class="binfo"><span class="anchor">Before lunch</span><span class="move"><b>Goblet or Zuma squat</b> &middot; 2 &times; 8&ndash;10 <span class="lite">(sink deep)</span></span><span class="builds">Quads, glutes &amp; inner thigh &mdash; depth recruits the adductors.</span></span></label>
+    <label class="block"><input type="checkbox" class="tick"><span class="binfo"><span class="anchor">Mid-afternoon</span><span class="move"><b>Reverse lunges</b> &middot; 2 &times; 10 / leg</span><span class="builds">Single-leg quads &amp; glutes, easy on the knee.</span></span></label>
+    <label class="block"><input type="checkbox" class="tick"><span class="binfo"><span class="anchor">Before dinner</span><span class="move"><b>Calf raises</b> 2 &times; 15 + <b>side-lying abduction</b> 1 &times; 20 / side</span><span class="builds">Lower-leg shape; abduction fills the upper-outer hip.</span></span></label>
+  </div>
+
+  <div class="day" data-day="4">
+    <div class="day-head"><div class="day-name">Thursday</div></div>
+    <div class="day-type">Pool</div>
+    <div class="day-why">Active recovery disguised as work. Water resists both ways &mdash; adductors, zero joint stress.</div>
+    <label class="block"><input type="checkbox" class="tick"><span class="binfo"><span class="anchor">Any time it's cool</span><span class="move">30&ndash;40 min: intervals, treading, resisted walking laps, standing scissor sweeps.</span><span class="builds">Eases soreness, moves blood, hits adductors with no joint load.</span></span></label>
+  </div>
+
+  <div class="day" data-day="5">
+    <div class="day-head"><div class="day-name">Friday</div></div>
+    <div class="day-type">Lower C &middot; hamstrings + posterior</div>
+    <div class="day-why">The back of the leg &mdash; the day that finishes the shape.</div>
+    <label class="block"><input type="checkbox" class="tick"><span class="binfo"><span class="anchor">After the dog walk</span><span class="move"><b>RDLs</b> &middot; 2 &times; 10</span><span class="builds">Hamstring&ndash;glute tie-in &mdash; the lifted underside curve.</span></span></label>
+    <label class="block"><input type="checkbox" class="tick"><span class="binfo"><span class="anchor">Before lunch</span><span class="move"><b>Reverse lunges</b> &middot; 2 &times; 10 / leg</span><span class="builds">Single-leg glutes &amp; quads, plus balance. (No box needed.)</span></span></label>
+    <label class="block"><input type="checkbox" class="tick"><span class="binfo"><span class="anchor">Mid-afternoon</span><span class="move"><b>Leg press</b>, narrow &amp; low feet &middot; 2 &times; 12</span><span class="builds">Shifts the work to the quads &mdash; front-thigh strength.</span></span></label>
+    <label class="block"><input type="checkbox" class="tick"><span class="binfo"><span class="anchor">Before dinner</span><span class="move"><b>Frog pumps</b> or banded bridges &middot; 2 &times; 20</span><span class="builds">High-rep glute squeeze &mdash; the burnout finisher.</span></span></label>
+  </div>
+
+  <div class="day" data-day="6">
+    <div class="day-head"><div class="day-name">Saturday</div></div>
+    <div class="day-type">Run + Upper</div>
+    <div class="day-why">Your harder run while it's cool, plus upper. Then you're done for the day.</div>
+    <label class="block"><input type="checkbox" class="tick"><span class="binfo"><span class="anchor">Morning &middot; heat</span><span class="move"><b>Hills / intervals</b> &middot; 6&ndash;8 &times; 1 min hard / 2 min easy &rarr; walk to cool down</span><span class="builds">Conditioning &amp; calorie burn; hills add glute &amp; calf.</span></span></label>
+    <label class="block"><input type="checkbox" class="tick"><span class="binfo"><span class="anchor">Mid-afternoon</span><span class="move"><b>Pulldowns</b> 2 &times; 10 + <b>push-ups</b> 2 &times; AMRAP + <b>face pulls</b> 1 &times; 15</span><span class="builds">Back width, chest/arm/core tone, rear-delt posture balance.</span></span></label>
+  </div>
+
+  <div class="day" data-day="0">
+    <div class="day-head"><div class="day-name">Sunday</div></div>
+    <div class="day-type">Rest</div>
+    <div class="day-why">Rest is when the shape actually builds &mdash; muscle repairs on the off day.</div>
+    <div class="rest-line">Walk the dog if you want. Nothing else. This counts.</div>
+    <div class="rest-builds">Recovery is when this week's work becomes next week's shape.</div>
+  </div>
+
+  <div class="mantra">Build the shape, <span class="em">trust the deficit</span>,<br>watch the week &mdash; not the day.</div>
+  <div class="rules">Stop 1&ndash;2 reps shy of failure &middot; leave the Zuma loaded for the first move<br>log every set &middot; progress reps first, then weight &middot; protein 100&ndash;120g</div>
+
+<script>
+(function(){
+  try{
+    var dow = new Date().getDay();
+    var key = "wk-"+new Date().toDateString();
+    var saved = {};
+    try{ saved = JSON.parse(localStorage.getItem(key)||"{}"); }catch(e){}
+    var days = Array.prototype.slice.call(document.querySelectorAll('.day'));
+    days.forEach(function(card){
+      if(parseInt(card.dataset.day,10)===dow){
+        card.classList.add('today');
+        var b=document.createElement('span'); b.className='badge'; b.textContent='Today';
+        card.querySelector('.day-head').appendChild(b);
+        var sys=document.querySelector('.systems');
+        sys.parentNode.insertBefore(card, sys.nextSibling);
+      }
+      card.querySelectorAll('.tick').forEach(function(box,i){
+        var id=card.dataset.day+'-'+i;
+        if(saved[id]) box.checked=true;
+        box.addEventListener('change',function(){
+          saved[id]=box.checked;
+          try{ localStorage.setItem(key,JSON.stringify(saved)); }catch(e){}
+        });
+      });
+    });
+  }catch(e){}
+})();
+</script>
+</body>
+</html>
